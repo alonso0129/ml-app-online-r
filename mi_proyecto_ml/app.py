@@ -1,9 +1,16 @@
 import streamlit as st
 import pickle
 import numpy as np
+import os
 
-# cargar modelo Logistic Regression
-with open("modelo_lr.pkl", "rb") as f:
+# obtener ruta actual
+BASE_DIR = os.path.dirname(__file__)
+
+# ruta del modelo
+modelo_path = os.path.join(BASE_DIR, "modelo_lr.pkl")
+
+# cargar modelo
+with open(modelo_path, "rb") as f:
     modelo_lr = pickle.load(f)
 
 st.title("Modelo ML - Logistic Regression")
